@@ -1062,4 +1062,41 @@ console.log(text);`,
     websiteUrl: 'https://github-tools.com',
     npmUrl: 'https://www.npmjs.com/package/@github-tools/sdk',
   },
+  {
+    slug: 'blinkvm',
+    name: 'BlinkVM',
+    description:
+      'Run code, shell commands and file edits in an isolated BlinkVM Linux microVM. createBlinkVMTools() returns runCode (Python or JavaScript), runCommand, readFile and writeFile tools that share one sandbox, created on the first tool call. BlinkVMSandboxSession implements Experimental_SandboxSession for experimental_sandbox and @ai-sdk/tool-bash.',
+    packageName: '@blinkdotnew/blinkvm-ai-sdk',
+    tags: ['code-execution', 'sandbox', 'bash', 'file-system'],
+    apiKeyEnvName: 'BLINK_SANDBOX_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @blinkdotnew/blinkvm-ai-sdk ai zod',
+      npm: 'npm install @blinkdotnew/blinkvm-ai-sdk ai zod',
+      yarn: 'yarn add @blinkdotnew/blinkvm-ai-sdk ai zod',
+      bun: 'bun add @blinkdotnew/blinkvm-ai-sdk ai zod',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { createBlinkVMTools } from '@blinkdotnew/blinkvm-ai-sdk';
+
+const blinkvm = createBlinkVMTools();
+
+try {
+  const { text } = await generateText({
+    model: 'anthropic/claude-sonnet-5.5',
+    prompt: 'Write and run a Python script that prints the first 10 prime numbers.',
+    tools: blinkvm.tools,
+    stopWhen: isStepCount(5),
+  });
+
+  console.log(text);
+} finally {
+  await blinkvm.close();
+}`,
+    docsUrl:
+      'https://github.com/blink-new/blinkvm/tree/main/integrations/ai-sdk',
+    apiKeyUrl: 'https://app.blinkvm.dev',
+    websiteUrl: 'https://blinkvm.dev',
+    npmUrl: 'https://www.npmjs.com/package/@blinkdotnew/blinkvm-ai-sdk',
+  },
 ];
